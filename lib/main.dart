@@ -15,7 +15,6 @@ class CourseDetailsApp extends StatelessWidget {
   }
 }
 
-// ---------- СТАТУС БАР ----------
 class StatusBar extends StatelessWidget {
   const StatusBar({super.key});
 
@@ -36,7 +35,6 @@ class StatusBar extends StatelessWidget {
         ),
         Row(
           children: [
-            // связь (лестница)
             Row(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: List.generate(4, (i) {
@@ -51,7 +49,6 @@ class StatusBar extends StatelessWidget {
             const SizedBox(width: 6),
             const Icon(Icons.wifi, size: 18, color: barColor),
             const SizedBox(width: 6),
-            // батарея 100%
             Container(
               width: 24,
               height: 11,
@@ -81,7 +78,7 @@ class StatusBar extends StatelessWidget {
   }
 }
 
-// ---------- ЭКРАН ----------
+
 class CourseDetailsScreen extends StatelessWidget {
   const CourseDetailsScreen({super.key});
 
@@ -100,11 +97,9 @@ class CourseDetailsScreen extends StatelessWidget {
               const StatusBar(),
               const SizedBox(height: 28),
 
-              // ---------- Заголовок ----------
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  // кнопка Назад
                   Container(
                     width: 44,
                     height: 44,
@@ -138,12 +133,10 @@ class CourseDetailsScreen extends StatelessWidget {
 
               const SizedBox(height: 24),
 
-              // ---------- ОБЛОЖКА КУРСА ----------
               const CourseCoverSection(),
 
               const SizedBox(height: 24),
 
-              // ---------- Описание ----------
               const Text(
                 'In this course you will learn how to build a space to a 3-dimensional product. There are 24 premium learning videos for you.',
                 style: TextStyle(
@@ -154,7 +147,6 @@ class CourseDetailsScreen extends StatelessWidget {
 
               const SizedBox(height: 24),
 
-              // ---------- Заголовок уроков ----------
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -182,7 +174,6 @@ class CourseDetailsScreen extends StatelessWidget {
 
               const SizedBox(height: 16),
 
-              // ---------- ОДНА КАРТОЧКА УРОКА ----------
               Container(
                 width: double.infinity,
                 height: 92,
@@ -200,7 +191,6 @@ class CourseDetailsScreen extends StatelessWidget {
                 ),
                 child: Row(
                   children: [
-                    // картинка
                     Container(
                       width: 60,
                       height: 60,
@@ -213,7 +203,7 @@ class CourseDetailsScreen extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(width: 20),
-                    // текст
+
                     const Expanded(
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
@@ -239,7 +229,7 @@ class CourseDetailsScreen extends StatelessWidget {
                         ],
                       ),
                     ),
-                    // иконка галочки: белый круг с синей обводкой и синяя галочка
+
                     Container(
                       width: 24,
                       height: 24,
@@ -261,7 +251,7 @@ class CourseDetailsScreen extends StatelessWidget {
 
               const SizedBox(height: 32),
 
-              // ---------- Кнопка Enroll ----------
+
               Container(
                 width: double.infinity,
                 height: 55,
@@ -292,7 +282,6 @@ class CourseDetailsScreen extends StatelessWidget {
   }
 }
 
-// ---------- ОБЛОЖКА КУРСА ----------
 class CourseCoverSection extends StatelessWidget {
   const CourseCoverSection({super.key});
 
@@ -304,7 +293,7 @@ class CourseCoverSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // ---- КАРТИНКА КУРСА ----
+
         ClipRRect(
           borderRadius: BorderRadius.circular(16),
           child: Image.asset(
@@ -317,10 +306,9 @@ class CourseCoverSection extends StatelessWidget {
 
         const SizedBox(height: 16),
 
-        // ---- РЯД элементов ----
+
         Row(
           children: [
-            // ---- участники ----
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
               decoration: BoxDecoration(
@@ -360,7 +348,6 @@ class CourseCoverSection extends StatelessWidget {
             ),
             const SizedBox(width: 8),
 
-            // ---- рейтинг ----
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
               decoration: BoxDecoration(
@@ -369,7 +356,6 @@ class CourseCoverSection extends StatelessWidget {
               ),
               child: Row(
                 children: [
-                  // звезда (левая половина синяя, правая белая)
                   CustomPaint(
                     size: const Size(16, 16),
                     painter: HalfStarPainter(),
@@ -392,7 +378,6 @@ class CourseCoverSection extends StatelessWidget {
             ),
             const SizedBox(width: 8),
 
-            // ---- Best Seller ----
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
               decoration: const BoxDecoration(
@@ -417,7 +402,6 @@ class CourseCoverSection extends StatelessWidget {
 
         const SizedBox(height: 16),
 
-        // ---- Заголовок ----
         const Text(
           '3D Design Basic',
           style: TextStyle(
@@ -431,7 +415,7 @@ class CourseCoverSection extends StatelessWidget {
   }
 }
 
-// ---------- КАСТОМНЫЙ ПЕЙНТЕР ДЛЯ ПОЛУЦВЕТНОЙ ЗВЕЗДЫ С ОБВОДКОЙ И СКРУГЛЁННЫМИ УГЛАМИ ----------
+
 class HalfStarPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
@@ -467,19 +451,18 @@ class HalfStarPainter extends CustomPainter {
     }
     starPath.close();
 
-    // левая половина — синяя
+
     canvas.save();
     canvas.clipRect(Rect.fromLTWH(0, 0, size.width / 2, size.height));
     canvas.drawPath(starPath, paintBlue);
     canvas.restore();
 
-    // правая половина — белая
     canvas.save();
     canvas.clipRect(Rect.fromLTWH(size.width / 2, 0, size.width / 2, size.height));
     canvas.drawPath(starPath, paintWhite);
     canvas.restore();
 
-    // обводка синего цвета со скруглёнными углами
+
     canvas.drawPath(starPath, paintStroke);
   }
 
